@@ -1,68 +1,336 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Luthfi Frames — Studio Editor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luthfi Frames — Admin Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#09090b;--panel:#121216;--panel2:#19191f;--line:#2a2a32;--fg:#f5f2ec;--muted:#a4a3ad;--red:#ff4d55;--green:#74d6a1;font-family:'Plus Jakarta Sans',sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#311015 0,transparent 35%),var(--bg);color:var(--fg);min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.brand{font-size:22px;font-weight:800;letter-spacing:.08em}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}.side,.panel{background:#101014ed;border:1px solid var(--line);border-radius:18px}.side{padding:12px;height:max-content;position:sticky;top:20px}.tab{display:flex;width:100%;text-align:left;padding:12px;border-radius:10px;color:var(--muted);border:0;background:transparent;font-size:13px;font-weight:600}.tab.active,.tab:hover{background:#242027;color:#fff}.tab.active:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red);margin:auto 10px auto 0}.content{min-width:0}.panel{padding:22px;margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin-bottom:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:11px;color:#c7c5ce;font-weight:700;letter-spacing:.04em}input,textarea{width:100%;background:#09090c;border:1px solid #303039;border-radius:10px;padding:12px;color:var(--fg);outline:none;font-size:13px}input:focus,textarea:focus{border-color:var(--red)}textarea{min-height:180px;resize:vertical;font-family:'DM Mono',monospace;font-size:12px;line-height:1.6}.btn{border:1px solid var(--line);background:#202027;color:var(--fg);padding:11px 15px;border-radius:10px;font-size:12px;font-weight:700}.btn.primary{background:var(--red);border-color:var(--red);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hint{color:var(--muted);font-size:11px;line-height:1.6}.status{padding:11px 13px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:12px;margin-top:14px;white-space:pre-wrap}.status.good{color:var(--green);border-color:#285c42}.status.bad{color:#ff9b9f;border-color:#653136}.hidden{display:none!important}.photo-row{display:grid;grid-template-columns:72px 1fr 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.photo-row img{width:72px;height:58px;object-fit:cover;border-radius:8px}.photo-row input{padding:9px}.photo-row button{color:#ff858a;border:1px solid #5a3034;background:transparent;border-radius:8px;padding:8px}.login{max-width:560px;margin:8vh auto;padding:26px;background:#101014;border:1px solid var(--line);border-radius:18px}.login h1{margin:0 0 8px;font-size:24px}.login .field{margin-top:13px}.note{border-left:2px solid var(--red);padding:10px 13px;background:#1c1518;color:#c9c4c8;font-size:11px;line-height:1.7;margin-top:15px}.section{display:none}.section.active{display:block}.pill{font-size:10px;color:var(--green);border:1px solid #285c42;border-radius:30px;padding:5px 9px}.mobile-note{display:none}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.tab{white-space:nowrap;width:auto}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.photo-row{grid-template-columns:56px 1fr;}.photo-row img{width:56px}.photo-row button{grid-column:2}.shell{padding:18px 12px 50px}.panel{padding:16px}.mobile-note{display:block}}
-</style></head>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090909;
+  --panel:#121212;
+  --panel2:#191919;
+  --line:#292929;
+  --text:#f4f4f4;
+  --muted:#888;
+  --accent:#e65345;
+  --green:#69c99a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,sans-serif;min-height:100vh;
+}
+header{
+  padding:22px 5%;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:18px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.status{font:11px 'DM Mono';color:var(--muted)}
+main{max-width:1100px;margin:40px auto;padding:0 20px}
+h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.7}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;margin-top:30px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:22px;
+}
+h2{font-size:15px;margin:0 0 18px}
+label{
+  display:block;font-size:11px;color:var(--muted);
+  margin:17px 0 8px;font-family:'DM Mono';
+}
+input,textarea,select{
+  width:100%;background:#090909;border:1px solid var(--line);
+  color:white;padding:12px;border-radius:8px;
+  font:13px 'DM Mono';outline:none;
+}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:390px;resize:vertical;line-height:1.6}
+button{
+  border:0;border-radius:8px;padding:12px 16px;
+  font-weight:700;cursor:pointer;font-size:12px;
+  transition:.2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.primary{background:var(--accent);color:white;width:100%;margin-top:15px}
+.secondary{background:#292929;color:white}
+.danger{background:#38201e;color:#ff8c80}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.help{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}
+#message{
+  margin-top:15px;padding:12px;border-radius:8px;
+  font-size:12px;line-height:1.6;display:none;
+  white-space:pre-wrap;
+}
+.success{display:block!important;background:#14271e;color:var(--green)}
+.error{display:block!important;background:#321c1b;color:#ff9187}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.editor-head span{font:10px 'DM Mono';color:var(--muted)}
+footer{text-align:center;color:#555;font:10px 'DM Mono';padding:35px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}main{margin-top:25px}}
+</style>
+</head>
 <body>
-<div id="loginView" class="login">
-  <div class="tag">LUTHFI FRAMES / PRIVATE STUDIO</div><h1>Masuk ke Studio Editor</h1><p class="sub">Hubungkan repository GitHub tempat website ini disimpan. Token hanya dipakai di sesi browser ini dan tidak dikirim ke layanan lain.</p>
-  <div class="field"><label>GITHUB REPOSITORY (owner/nama-repo)</label><input id="repo" placeholder="username/luthfi-frames"></div>
-  <div class="fields" style="margin-top:13px"><div class="field"><label>BRANCH</label><input id="branch" value="main"></div><div class="field"><label>FOLDER WEBSITE</label><input id="basePath" value=""></div></div>
-  <div class="field"><label>GITHUB FINE-GRAINED TOKEN</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_..."></div>
-  <div class="note">Buat token Fine-grained di GitHub → Settings → Developer settings → Personal access tokens. Pilih repository ini saja dan beri izin <b>Contents: Read and write</b>. Jangan bagikan token kepada siapa pun.</div>
-  <div class="actions"><button class="btn primary" id="connect">Hubungkan repository</button></div><div id="loginStatus" class="status">Token tidak disimpan permanen. Putuskan sesi setelah selesai mengedit.</div>
-</div>
-<div id="appView" class="shell hidden">
-  <header class="top"><div><div class="brand">LUTHFI<span>FRAMES</span></div><div class="tag">Personal portfolio control room</div></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">SESSION CONNECTED</span><button class="btn" id="logout">Keluar</button></div></header>
-  <div class="layout"><nav class="side">
-    <button class="tab active" data-tab="profile">Profil & tulisan</button><button class="tab" data-tab="photos">Foto karya</button><button class="tab" data-tab="collections">Konten lainnya</button><button class="tab" data-tab="motion">Animasi</button><button class="tab" data-tab="publish">Simpan & publish</button>
-  </nav><main class="content">
-    <section class="section active" id="profile">
-      <div class="panel"><h2>Identitas dan hero</h2><p class="sub">Ubah teks utama yang tampil saat orang membuka portofolio.</p><div class="fields">
-        <div class="field"><label>NAMA TAMPIL</label><input id="p_name"></div><div class="field"><label>PROFESI</label><input id="p_role"></div>
-        <div class="field full"><label>KALIMAT PEMBUKA</label><input id="p_headline"></div><div class="field full"><label>DESKRIPSI HERO</label><textarea id="p_description" style="min-height:90px"></textarea></div>
-        <div class="field"><label>LOKASI</label><input id="p_location"></div><div class="field"><label>INSTAGRAM (tanpa @)</label><input id="p_instagram"></div>
-        <div class="field"><label>TIKTOK (tanpa @)</label><input id="p_tiktok"></div><div class="field"><label>EMAIL</label><input id="p_email"></div><div class="field"><label>WHATSAPP (format internasional)</label><input id="p_whatsapp"></div>
-      </div></div>
+
+<header>
+  <div class="logo">LUTHFI<span>FRAMES</span> / STUDIO</div>
+  <div class="status">PORTFOLIO CONTENT EDITOR</div>
+</header>
+
+<main>
+  <h1>Control your <span style="color:var(--accent)">visual world.</span></h1>
+  <p class="subtitle">Kelola konten portofolio secara mandiri. Perubahan yang dipublikasikan akan tersimpan ke GitHub dan diterapkan melalui Netlify.</p>
+
+  <div class="layout">
+
+    <section class="panel">
+      <h2>01 / GitHub Connection</h2>
+
+      <label>GITHUB TOKEN</label>
+      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+
+      <label>REPOSITORY</label>
+      <input id="repo" value="luthfif882-ai/luthfi-frames">
+
+      <label>BRANCH</label>
+      <input id="branch" value="main">
+
+      <label>FILE PATH</label>
+      <input id="filepath" value="portfolio-data.js">
+
+      <button class="primary" onclick="connectGitHub()">CONNECT & LOAD DATA</button>
+
+      <div class="help">
+        Token GitHub harus memiliki izin <b>Contents: Read and write</b> pada repository ini.<br><br>
+        Token hanya disimpan sementara selama halaman admin terbuka. Jangan bagikan token kepada siapa pun.
+      </div>
+
+      <div id="message"></div>
     </section>
-    <section class="section" id="photos"><div class="panel"><h2>Galeri foto</h2><p class="sub">Pilih foto dari perangkat. Foto baru akan diunggah ke folder img/ repository publik dan dapat dilihat pengunjung.</p><div id="photoList"></div><div class="actions"><button class="btn" id="addPhoto">+ Tambah baris foto</button><label class="btn" for="uploadPhotos">Unggah foto ke website</label><input id="uploadPhotos" class="hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><p class="hint" style="margin-top:12px">Format JPG, PNG, WebP. Gunakan foto milikmu sendiri. Foto besar dapat membuat proses upload lebih lama.</p></div></section>
-    <section class="section" id="collections"><div class="panel"><h2>Konten pendukung</h2><p class="sub">Edit data lokasi, proses, perjalanan, catatan, kategori, dan skill dalam format JSON.</p><div class="fields"><div class="field full"><label>LOKASI / PLACES (JSON)</label><textarea id="d_places"></textarea></div><div class="field full"><label>TEMA / THEMES (JSON ARRAY)</label><textarea id="d_themes"></textarea></div><div class="field full"><label>SKILL / TOOLKIT (JSON ARRAY)</label><textarea id="d_toolkit"></textarea></div><div class="field full"><label>PROSES / STEPS (JSON)</label><textarea id="d_steps"></textarea></div><div class="field full"><label>PERJALANAN / JOURNEY (JSON)</label><textarea id="d_journey"></textarea></div><div class="field full"><label>CATATAN / NOTES (JSON)</label><textarea id="d_notes"></textarea></div></div></div></section>
-    <section class="section" id="motion"><div class="panel"><h2>Animation studio</h2><p class="sub">Atur gerakan, durasi, dan loading spiral. Perubahan diterapkan setelah dipublikasikan.</p><div class="fields">
-      <div class="field"><label>DURASI REVEAL (detik)</label><input id="a_revealDuration" type="number" min="0.1" max="5" step="0.1"></div><div class="field"><label>JARAK REVEAL (px)</label><input id="a_revealDistance" type="number" min="0" max="150"></div>
-      <div class="field"><label>DURASI SLIDESHOW (detik)</label><input id="a_slideshowSeconds" type="number" min="1" max="30" step="0.5"></div><div class="field"><label>INTENSITAS PARALLAX (px)</label><input id="a_parallaxStrength" type="number" min="0" max="100"></div>
-      <div class="field"><label>KECEPATAN SPIRAL (detik/putaran)</label><input id="a_spiralSpeed" type="number" min="4" max="60"></div><div class="field"><label>RADIUS SPIRAL (px)</label><input id="a_spiralRadius" type="number" min="55" max="180"></div>
-      <div class="field"><label>DURASI LOADING (detik)</label><input id="a_loadingDuration" type="number" min="0.3" max="8" step="0.1"></div><div class="field"><label>ANIMASI UTAMA</label><select id="a_enabled"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
-      <div class="field"><label>LOADING SPIRAL FOTO</label><select id="a_spiralEnabled"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
-    </div><div class="actions"><button class="btn" id="motionPreview">Preview nilai di halaman ini</button></div></div></section>
-    <section class="section" id="publish"><div class="panel"><h2>Publish website</h2><p class="sub">Simpan draft di browser atau kirim perubahan ke GitHub. Jika Netlify terhubung ke repository dan branch yang sama, deployment akan berjalan otomatis.</p><div class="note">Pastikan repository GitHub ini memang menjadi sumber deploy website Netlify. Link Instagram tidak berubah setelah update konten.</div><div class="actions"><button class="btn" id="saveDraft">Simpan draft lokal</button><button class="btn" id="loadDraft">Muat draft lokal</button><button class="btn primary" id="publish">Publish perubahan ke website</button></div><div id="publishStatus" class="status">Belum ada perubahan yang dipublikasikan.</div><p class="hint" style="margin-top:12px">Catatan: file website yang dipublikasikan dapat dilihat publik. Halaman admin tidak menampilkan link dari navigasi utama; tetap jaga token GitHub-mu.</p></div></section>
-  </main></div>
-</div>
+
+    <section class="panel">
+      <div class="editor-head">
+        <h2>02 / Content Editor</h2>
+        <span>JAVASCRIPT DATA</span>
+      </div>
+
+      <textarea id="content" spellcheck="false" placeholder="Hubungkan GitHub untuk memuat portfolio-data.js..."></textarea>
+
+      <div class="actions">
+        <button class="secondary" onclick="formatJSON()">FORMAT JSON</button>
+        <button class="secondary" onclick="loadAgain()">RELOAD</button>
+        <button class="danger" onclick="clearEditor()">CLEAR</button>
+      </div>
+
+      <button class="primary" onclick="publish()">PUBLISH TO GITHUB</button>
+
+      <p class="help">
+        Edit data portofolio di atas. Pastikan format JavaScript valid sebelum memublikasikan. Setelah berhasil, Netlify akan menjalankan deployment otomatis.
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<footer>LUTHFI FRAMES — PERSONAL VISUAL PORTFOLIO</footer>
+
 <script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-let token='',repo='',branch='main',basePath='',data=null;
-const enc=s=>btoa(unescape(encodeURIComponent(s)));
-const safePath=p=>[basePath,p].filter(Boolean).join('/').replace(/^\/+|\/+$/g,'');
-const status=(id,msg,kind='')=>{const e=$(id);e.textContent=msg;e.className='status '+kind};
-async function api(path,opts={}){const r=await fetch('https://api.github.com'+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||('GitHub API '+r.status));return j}
-async function getFile(path){try{return await api('/repos/'+repo+'/contents/'+encodeURIComponent(path).replace(/%2F/g,'/')+'?ref='+encodeURIComponent(branch))}catch(e){if(String(e.message).includes('Not Found'))return null;throw e}}
-async function putFile(path,content,message,alreadyEncoded=false){const old=await getFile(path);return api('/repos/'+repo+'/contents/'+encodeURIComponent(path).replace(/%2F/g,'/'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,content:alreadyEncoded?content:enc(content),branch,...(old?.sha?{sha:old.sha}:{})})})}
-function bytesToBase64(buffer){const bytes=new Uint8Array(buffer);let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(binary)}
-function renderPhotos(){const box=$('#photoList');box.innerHTML='';data.works.forEach((w,i)=>{const row=document.createElement('div');row.className='photo-row';const im=document.createElement('img');im.src=w.src;im.alt='';const title=document.createElement('input');title.value=w.title;title.placeholder='Judul foto';title.setAttribute('aria-label','Judul foto');title.oninput=()=>w.title=title.value;const cat=document.createElement('input');cat.value=w.cat;cat.placeholder='Kategori';cat.setAttribute('aria-label','Kategori foto');cat.oninput=()=>w.cat=cat.value;const del=document.createElement('button');del.textContent='Hapus';del.onclick=()=>{data.works.splice(i,1);renderPhotos()};row.append(im,title,cat,del);const path=document.createElement('input');path.value=w.src;path.style.gridColumn='2 / -1';path.placeholder='Path gambar';path.setAttribute('aria-label','Path gambar');path.oninput=()=>{w.src=path.value;im.src=path.value};box.append(row,path)});}
-function fill(){const p=data.profile,a=data.animation;for(const [id,key] of [['p_name','name'],['p_role','role'],['p_headline','headline'],['p_description','description'],['p_location','location'],['p_instagram','instagram'],['p_tiktok','tiktok'],['p_email','email'],['p_whatsapp','whatsapp']])$('#'+id).value=p[key]||'';for(const k of ['places','themes','toolkit','steps','journey','notes'])$('#d_'+k).value=JSON.stringify(data[k]||[],null,2);for(const k of ['revealDuration','revealDistance','slideshowSeconds','parallaxStrength','spiralSpeed','spiralRadius','loadingDuration'])$('#a_'+k).value=a[k]??'';$('#a_enabled').value=String(a.enabled!==false);$('#a_spiralEnabled').value=String(a.spiralEnabled!==false);renderPhotos()}
-function collect(){const p=data.profile,a=data.animation;for(const [id,key] of [['p_name','name'],['p_role','role'],['p_headline','headline'],['p_description','description'],['p_location','location'],['p_instagram','instagram'],['p_tiktok','tiktok'],['p_email','email'],['p_whatsapp','whatsapp']])p[key]=$('#'+id).value.trim();for(const k of ['places','themes','toolkit','steps','journey','notes']){try{data[k]=JSON.parse($('#d_'+k).value)}catch(e){throw new Error('JSON tidak valid pada bagian '+k+'. Periksa tanda kurung/koma.')}}for(const k of ['revealDuration','revealDistance','slideshowSeconds','parallaxStrength','spiralSpeed','spiralRadius','loadingDuration'])a[k]=Number($('#a_'+k).value);a.enabled=$('#a_enabled').value==='true';a.spiralEnabled=$('#a_spiralEnabled').value==='true';return data}
-$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
-$('#connect').onclick=async()=>{try{repo=$('#repo').value.trim();branch=$('#branch').value.trim()||'main';basePath=$('#basePath').value.trim();token=$('#token').value.trim();if(!/^[^/]+\/[^/]+$/.test(repo)||!token)throw new Error('Isi repository owner/nama-repo dan token GitHub.');status('#loginStatus','Memeriksa akses repository…');await api('/repos/'+repo);const f=await getFile(safePath('portfolio-data.js'));if(!f)throw new Error('portfolio-data.js tidak ditemukan. Pastikan file ini ada di folder website dan branch sudah benar.');const raw=decodeURIComponent(escape(atob(f.content.replace(/\n/g,''))));const m=raw.match(/window\.PORTFOLIO_DATA\s*=\s*([\s\S]*);\s*$/);if(!m)throw new Error('Format portfolio-data.js tidak dikenali.');data=JSON.parse(m[1]);$('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');fill();}catch(e){status('#loginStatus',e.message,'bad')}};
-$('#logout').onclick=()=>{token='';data=null;$('#token').value='';$('#appView').classList.add('hidden');$('#loginView').classList.remove('hidden');status('#loginStatus','Sesi diputus. Token tidak disimpan.');};
-$('#addPhoto').onclick=()=>{data.works.push({src:'img/nama-foto-baru.jpg',title:'Judul foto baru',cat:'Landscape'});renderPhotos()};
-$('#uploadPhotos').onchange=async e=>{const files=Array.from(e.target.files||[]);if(!files.length)return;try{status('#publishStatus','Mengunggah '+files.length+' foto…');for(const file of files){const ext=(file.name.split('.').pop()||'jpg').toLowerCase();if(!['jpg','jpeg','png','webp'].includes(ext))throw new Error('Format tidak didukung: '+file.name);if(file.size>7*1024*1024)throw new Error(file.name+' lebih dari 7 MB. Kompres dahulu.');const clean=file.name.toLowerCase().replace(/[^a-z0-9._-]+/g,'-');const path=safePath('img/'+Date.now()+'-'+clean);const b64=bytesToBase64(await file.arrayBuffer());await putFile(path,b64,'Add portfolio image '+clean,true);data.works.push({src:path.replace((basePath?basePath+'/':''),''),title:file.name.replace(/\.[^.]+$/,''),cat:'Landscape'});}renderPhotos();status('#publishStatus','Foto berhasil diunggah ke repository. Klik Publish perubahan untuk menerbitkan data galeri.','good');}catch(err){status('#publishStatus','Upload gagal: '+err.message,'bad')}e.target.value=''};
-$('#saveDraft').onclick=()=>{try{collect();localStorage.setItem('luthfi-portfolio-draft',JSON.stringify(data));status('#publishStatus','Draft tersimpan di browser ini. Belum terlihat oleh pengunjung.','good')}catch(e){status('#publishStatus',e.message,'bad')}};
-$('#loadDraft').onclick=()=>{try{const raw=localStorage.getItem('luthfi-portfolio-draft');if(!raw)throw new Error('Draft lokal belum ada.');data=JSON.parse(raw);fill();status('#publishStatus','Draft dimuat. Periksa kembali sebelum publish.','good')}catch(e){status('#publishStatus',e.message,'bad')}};
-$('#publish').onclick=async()=>{try{collect();if(!data.profile.name||!data.works.length)throw new Error('Nama profil dan minimal satu foto karya wajib diisi.');const js='/* Konten portofolio — dikelola melalui admin.html */\nwindow.PORTFOLIO_DATA = '+JSON.stringify(data,null,2)+';\n';status('#publishStatus','Mengirim konten ke GitHub…');await putFile(safePath('portfolio-data.js'),js,'Update Luthfi Frames portfolio content');status('#publishStatus','Berhasil dikirim ke GitHub. Jika Netlify terhubung ke repository dan branch ini, website akan diperbarui otomatis setelah deployment selesai.','good')}catch(e){status('#publishStatus','Publish gagal: '+e.message,'bad')}};
-$('#motionPreview').onclick=()=>{try{collect();status('#publishStatus','Nilai animasi diperbarui di draft editor. Gunakan Publish perubahan untuk menerapkannya pada website publik.','good')}catch(e){status('#publishStatus',e.message,'bad')}};
-})();
-</script></body></html>
+let currentSha = null;
+let connected = false;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message,type="success"){
+  const box=$("message");
+  box.textContent=message;
+  box.className=type;
+}
+
+function getConfig(){
+  const token=$("token").value.trim();
+  const repo=$("repo").value.trim();
+  const branch=$("branch").value.trim();
+  const filepath=$("filepath").value.trim();
+
+  if(!token || !repo || !branch || !filepath){
+    throw new Error("Lengkapi token, repository, branch, dan file path.");
+  }
+
+  if(!/^[^/]+\/[^/]+$/.test(repo)){
+    throw new Error("Format repository salah. Gunakan username/nama-repository.");
+  }
+
+  return {token,repo,branch,filepath};
+}
+
+async function api(url,options={}){
+  const {token}=getConfig();
+
+  const response=await fetch("https://api.github.com"+url,{
+    ...options,
+    headers:{
+      "Accept":"application/vnd.github+json",
+      "Authorization":"Bearer "+token,
+      "X-GitHub-Api-Version":"2022-11-28",
+      ...(options.headers||{})
+    }
+  });
+
+  const data=await response.json().catch(()=>({}));
+
+  if(!response.ok){
+    let message=data.message||"GitHub API error";
+
+    if(response.status===401) message="Token tidak valid atau sudah kedaluwarsa.";
+    if(response.status===403) message="Akses ditolak. Periksa izin token GitHub.";
+    if(response.status===404) message="Repository atau file tidak ditemukan. Periksa nama repository dan file path.";
+
+    throw new Error(message);
+  }
+
+  return data;
+}
+
+function decodeBase64(value){
+  const binary=atob(value.replace(/\s/g,""));
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeBase64(value){
+  const bytes=new TextEncoder().encode(value);
+  let binary="";
+  bytes.forEach(byte=>binary+=String.fromCharCode(byte));
+  return btoa(binary);
+}
+
+async function connectGitHub(){
+  try{
+    showMessage("Memeriksa koneksi GitHub...");
+
+    const config=getConfig();
+
+    await api("/user");
+
+    await api("/repos/"+config.repo);
+
+    await loadFile();
+
+    connected=true;
+    showMessage("Berhasil terhubung! Data portofolio sudah dimuat.");
+
+  }catch(error){
+    connected=false;
+    showMessage(error.message,"error");
+  }
+}
+
+async function loadFile(){
+  const config=getConfig();
+
+  const data=await api(
+    "/repos/"+config.repo+"/contents/"+config.filepath+"?ref="+encodeURIComponent(config.branch)
+  );
+
+  if(!data.content){
+    throw new Error("File ditemukan, tetapi isinya tidak dapat dibaca.");
+  }
+
+  currentSha=data.sha;
+  $("content").value=decodeBase64(data.content);
+}
+
+async function loadAgain(){
+  try{
+    showMessage("Memuat ulang data...");
+    await loadFile();
+    showMessage("Data berhasil dimuat ulang.");
+  }catch(error){
+    showMessage(error.message,"error");
+  }
+}
+
+function clearEditor(){
+  if(confirm("Kosongkan seluruh isi editor?")){
+    $("content").value="";
+  }
+}
+
+function formatJSON(){
+  try{
+    let value=$("content").value.trim();
+
+    const match=value.match(/(?:window\.)?PORTFOLIO_DATA\s*=\s*([\s\S]*?);?\s*$/);
+
+    if(match) value=match[1];
+
+    const parsed=JSON.parse(value);
+    $("content").value="window.PORTFOLIO_DATA = "+JSON.stringify(parsed,null,2)+";";
+    showMessage("Format berhasil dirapikan.");
+  }catch(error){
+    showMessage("Format belum valid: "+error.message,"error");
+  }
+}
+
+function validateContent(content){
+  const match=content.match(/(?:window\.)?PORTFOLIO_DATA\s*=\s*([\s\S]*?);?\s*$/);
+
+  if(!match){
+    throw new Error("Format tidak dikenali. Gunakan window.PORTFOLIO_DATA = {...};");
+  }
+
+  let json=match[1].trim();
+  json=json.replace(/;\s*$/,"");
+
+  JSON.parse(json);
+}
+
+async function publish(){
+  try{
+    const config=getConfig();
+    const content=$("content").value.trim();
+
+    if(!content) throw new Error("Editor masih kosong.");
+
+    validateContent(content);
+
+    if(!currentSha){
+      await loadFile();
+    }
+
+    showMessage("Mengirim perubahan ke GitHub...");
+
+    const payload={
+      message:"Update portfolio content via Luthfi Frames Studio",
+      content:encodeBase64(content),
+      branch:config.branch,
+      sha:currentSha
+    };
+
+    const result=await api(
+      "/repos/"+config.repo+"/contents/"+config.filepath,
+      {
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(payload)
+      }
+    );
+
+    currentSha=result.content.sha;
+
+    showMessage(
+      "Berhasil dipublikasikan ke GitHub!\n\nNetlify akan mulai melakukan deployment otomatis. Tunggu hingga deployment selesai sebelum memeriksa website publik."
+    );
+
+  }catch(error){
+    showMessage(error.message,"error");
+  }
+}
+</script>
+
+</body>
+</html>
