@@ -1,336 +1,273 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luthfi Frames — Admin Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luthfi Frames — Admin</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg:#090909;
-  --panel:#121212;
-  --panel2:#191919;
-  --line:#292929;
-  --text:#f4f4f4;
-  --muted:#888;
-  --accent:#e65345;
-  --green:#69c99a;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090909;--panel:#141414;--line:#292929;--text:#f5f5f5;--muted:#888;--red:#e65345}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,sans-serif;min-height:100vh;
-}
-header{
-  padding:22px 5%;border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;flex-wrap:wrap;
-}
-.logo{font-size:18px;font-weight:800;letter-spacing:2px}
-.logo span{color:var(--accent)}
-.status{font:11px 'DM Mono';color:var(--muted)}
-main{max-width:1100px;margin:40px auto;padding:0 20px}
-h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
-.subtitle{color:var(--muted);font-size:14px;line-height:1.7}
-.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;margin-top:30px}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:15px;padding:22px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+header{padding:20px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:2px}.logo span{color:var(--red)}
+main{max-width:1000px;margin:35px auto;padding:0 20px}
+h1{font-size:30px;margin-bottom:8px}
+p{color:var(--muted);font-size:13px;line-height:1.7}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:14px;margin:20px 0}
 h2{font-size:15px;margin:0 0 18px}
-label{
-  display:block;font-size:11px;color:var(--muted);
-  margin:17px 0 8px;font-family:'DM Mono';
-}
-input,textarea,select{
-  width:100%;background:#090909;border:1px solid var(--line);
-  color:white;padding:12px;border-radius:8px;
-  font:13px 'DM Mono';outline:none;
-}
-input:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:390px;resize:vertical;line-height:1.6}
-button{
-  border:0;border-radius:8px;padding:12px 16px;
-  font-weight:700;cursor:pointer;font-size:12px;
-  transition:.2s;
-}
-button:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.primary{background:var(--accent);color:white;width:100%;margin-top:15px}
+label{display:block;font-size:12px;color:#aaa;margin:16px 0 7px}
+input,textarea{width:100%;background:#090909;color:white;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px Inter;outline:none}
+input:focus,textarea:focus{border-color:var(--red)}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+button{padding:12px 18px;border:0;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+.primary{background:var(--red);color:white;width:100%;margin-top:15px}
 .secondary{background:#292929;color:white}
-.danger{background:#38201e;color:#ff8c80}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.help{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}
-#message{
-  margin-top:15px;padding:12px;border-radius:8px;
-  font-size:12px;line-height:1.6;display:none;
-  white-space:pre-wrap;
-}
-.success{display:block!important;background:#14271e;color:var(--green)}
-.error{display:block!important;background:#321c1b;color:#ff9187}
-.editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.editor-head span{font:10px 'DM Mono';color:var(--muted)}
-footer{text-align:center;color:#555;font:10px 'DM Mono';padding:35px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}main{margin-top:25px}}
+.field{padding:14px 0;border-bottom:1px solid var(--line)}
+.field:last-child{border:0}
+.field label{margin-top:0;color:white;font-weight:600}
+.path{font-size:10px;color:#777;margin-top:5px;word-break:break-all}
+details{margin-top:12px}
+summary{font-size:12px;color:#ddd;cursor:pointer}
+#editor{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
+#status{padding:12px;border-radius:8px;font-size:12px;display:none;white-space:pre-wrap;line-height:1.6}
+.ok{display:block!important;background:#153021;color:#8de0ac}
+.err{display:block!important;background:#351c1c;color:#ff938b}
+@media(max-width:650px){#editor{grid-template-columns:1fr}header{padding:18px 20px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">LUTHFI<span>FRAMES</span> / STUDIO</div>
-  <div class="status">PORTFOLIO CONTENT EDITOR</div>
+ <div class="logo">LUTHFI<span>FRAMES</span></div>
+ <small style="color:#888">ADMIN STUDIO</small>
 </header>
 
 <main>
-  <h1>Control your <span style="color:var(--accent)">visual world.</span></h1>
-  <p class="subtitle">Kelola konten portofolio secara mandiri. Perubahan yang dipublikasikan akan tersimpan ke GitHub dan diterapkan melalui Netlify.</p>
+ <h1>Kelola Portofolio.</h1>
+ <p>Edit foto, tulisan, dan konten portofolio dari satu tempat.</p>
 
-  <div class="layout">
+ <section class="panel" id="connection">
+  <h2>Hubungkan akun GitHub</h2>
+  <label>GitHub Personal Access Token</label>
+  <input id="token" type="password" placeholder="Masukkan token GitHub">
+  <button class="primary" onclick="connect()">HUBUNGKAN & BUKA EDITOR</button>
+  <p>Token hanya disimpan sementara selama sesi browser.</p>
+ </section>
 
-    <section class="panel">
-      <h2>01 / GitHub Connection</h2>
+ <section class="panel" id="workspace" hidden>
+  <h2>Konten Portofolio</h2>
+  <p>Ubah isi kolom yang tersedia. Data akan disimpan ke GitHub saat kamu menekan tombol publikasi.</p>
+  <div id="editor"></div>
+  <button class="secondary" onclick="reloadData()">MUAT ULANG</button>
+  <button class="primary" onclick="publish()">SIMPAN & PUBLIKASIKAN</button>
+ </section>
 
-      <label>GITHUB TOKEN</label>
-      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-
-      <label>REPOSITORY</label>
-      <input id="repo" value="luthfif882-ai/luthfi-frames">
-
-      <label>BRANCH</label>
-      <input id="branch" value="main">
-
-      <label>FILE PATH</label>
-      <input id="filepath" value="portfolio-data.js">
-
-      <button class="primary" onclick="connectGitHub()">CONNECT & LOAD DATA</button>
-
-      <div class="help">
-        Token GitHub harus memiliki izin <b>Contents: Read and write</b> pada repository ini.<br><br>
-        Token hanya disimpan sementara selama halaman admin terbuka. Jangan bagikan token kepada siapa pun.
-      </div>
-
-      <div id="message"></div>
-    </section>
-
-    <section class="panel">
-      <div class="editor-head">
-        <h2>02 / Content Editor</h2>
-        <span>JAVASCRIPT DATA</span>
-      </div>
-
-      <textarea id="content" spellcheck="false" placeholder="Hubungkan GitHub untuk memuat portfolio-data.js..."></textarea>
-
-      <div class="actions">
-        <button class="secondary" onclick="formatJSON()">FORMAT JSON</button>
-        <button class="secondary" onclick="loadAgain()">RELOAD</button>
-        <button class="danger" onclick="clearEditor()">CLEAR</button>
-      </div>
-
-      <button class="primary" onclick="publish()">PUBLISH TO GITHUB</button>
-
-      <p class="help">
-        Edit data portofolio di atas. Pastikan format JavaScript valid sebelum memublikasikan. Setelah berhasil, Netlify akan menjalankan deployment otomatis.
-      </p>
-    </section>
-
-  </div>
+ <div id="status"></div>
 </main>
 
-<footer>LUTHFI FRAMES — PERSONAL VISUAL PORTFOLIO</footer>
-
 <script>
-let currentSha = null;
-let connected = false;
+const OWNER="luthfif882-ai";
+const REPO="luthfi-frames";
+const BRANCH="main";
+const FILE="portfolio-data.js";
 
-const $ = id => document.getElementById(id);
+let token=sessionStorage.getItem("lf_token")||"";
+let sha="";
+let portfolio={};
 
-function showMessage(message,type="success"){
-  const box=$("message");
-  box.textContent=message;
-  box.className=type;
+document.getElementById("token").value=token;
+
+function status(message,type="ok"){
+ const el=document.getElementById("status");
+ el.textContent=message;
+ el.className=type;
 }
 
-function getConfig(){
-  const token=$("token").value.trim();
-  const repo=$("repo").value.trim();
-  const branch=$("branch").value.trim();
-  const filepath=$("filepath").value.trim();
-
-  if(!token || !repo || !branch || !filepath){
-    throw new Error("Lengkapi token, repository, branch, dan file path.");
+async function api(path,options={}){
+ const response=await fetch("https://api.github.com"+path,{
+  ...options,
+  headers:{
+   "Accept":"application/vnd.github+json",
+   "Authorization":"Bearer "+token,
+   "X-GitHub-Api-Version":"2022-11-28",
+   ...(options.headers||{})
   }
-
-  if(!/^[^/]+\/[^/]+$/.test(repo)){
-    throw new Error("Format repository salah. Gunakan username/nama-repository.");
-  }
-
-  return {token,repo,branch,filepath};
-}
-
-async function api(url,options={}){
-  const {token}=getConfig();
-
-  const response=await fetch("https://api.github.com"+url,{
-    ...options,
-    headers:{
-      "Accept":"application/vnd.github+json",
-      "Authorization":"Bearer "+token,
-      "X-GitHub-Api-Version":"2022-11-28",
-      ...(options.headers||{})
-    }
-  });
-
-  const data=await response.json().catch(()=>({}));
-
-  if(!response.ok){
-    let message=data.message||"GitHub API error";
-
-    if(response.status===401) message="Token tidak valid atau sudah kedaluwarsa.";
-    if(response.status===403) message="Akses ditolak. Periksa izin token GitHub.";
-    if(response.status===404) message="Repository atau file tidak ditemukan. Periksa nama repository dan file path.";
-
-    throw new Error(message);
-  }
-
-  return data;
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok){
+  throw new Error(data.message||"GitHub error "+response.status);
+ }
+ return data;
 }
 
 function decodeBase64(value){
-  const binary=atob(value.replace(/\s/g,""));
-  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+ const binary=atob(value.replace(/\s/g,""));
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return new TextDecoder().decode(bytes);
 }
 
 function encodeBase64(value){
-  const bytes=new TextEncoder().encode(value);
-  let binary="";
-  bytes.forEach(byte=>binary+=String.fromCharCode(byte));
-  return btoa(binary);
+ const bytes=new TextEncoder().encode(value);
+ let binary="";
+ bytes.forEach(b=>binary+=String.fromCharCode(b));
+ return btoa(binary);
 }
 
-async function connectGitHub(){
-  try{
-    showMessage("Memeriksa koneksi GitHub...");
+function parseData(source){
+ const start=source.indexOf("=");
+ if(start<0) throw new Error("Format portfolio-data.js tidak dikenali.");
 
-    const config=getConfig();
-
-    await api("/user");
-
-    await api("/repos/"+config.repo);
-
-    await loadFile();
-
-    connected=true;
-    showMessage("Berhasil terhubung! Data portofolio sudah dimuat.");
-
-  }catch(error){
-    connected=false;
-    showMessage(error.message,"error");
-  }
+ let json=source.slice(start+1).trim();
+ if(json.endsWith(";")) json=json.slice(0,-1);
+ return JSON.parse(json);
 }
 
-async function loadFile(){
-  const config=getConfig();
-
-  const data=await api(
-    "/repos/"+config.repo+"/contents/"+config.filepath+"?ref="+encodeURIComponent(config.branch)
-  );
-
-  if(!data.content){
-    throw new Error("File ditemukan, tetapi isinya tidak dapat dibaca.");
-  }
-
-  currentSha=data.sha;
-  $("content").value=decodeBase64(data.content);
+async function loadData(){
+ const data=await api(
+  `/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}`
+ );
+ sha=data.sha;
+ portfolio=parseData(decodeBase64(data.content));
+ renderEditor();
 }
 
-async function loadAgain(){
-  try{
-    showMessage("Memuat ulang data...");
-    await loadFile();
-    showMessage("Data berhasil dimuat ulang.");
-  }catch(error){
-    showMessage(error.message,"error");
-  }
+async function connect(){
+ try{
+  token=document.getElementById("token").value.trim();
+  if(!token) throw new Error("Masukkan token GitHub terlebih dahulu.");
+
+  status("Menghubungkan ke GitHub...");
+  await api("/user");
+  await api(`/repos/${OWNER}/${REPO}`);
+  await loadData();
+
+  sessionStorage.setItem("lf_token",token);
+  document.getElementById("connection").hidden=true;
+  document.getElementById("workspace").hidden=false;
+  status("Berhasil terhubung. Kamu sudah bisa mengedit portofolio.");
+
+ }catch(error){
+  status("Gagal: "+error.message,"err");
+ }
 }
 
-function clearEditor(){
-  if(confirm("Kosongkan seluruh isi editor?")){
-    $("content").value="";
-  }
+function setValue(path,value){
+ let target=portfolio;
+ for(let i=0;i<path.length-1;i++) target=target[path[i]];
+ target[path[path.length-1]]=value;
 }
 
-function formatJSON(){
-  try{
-    let value=$("content").value.trim();
-
-    const match=value.match(/(?:window\.)?PORTFOLIO_DATA\s*=\s*([\s\S]*?);?\s*$/);
-
-    if(match) value=match[1];
-
-    const parsed=JSON.parse(value);
-    $("content").value="window.PORTFOLIO_DATA = "+JSON.stringify(parsed,null,2)+";";
-    showMessage("Format berhasil dirapikan.");
-  }catch(error){
-    showMessage("Format belum valid: "+error.message,"error");
-  }
+function getValue(path){
+ let target=portfolio;
+ for(const key of path) target=target[key];
+ return target;
 }
 
-function validateContent(content){
-  const match=content.match(/(?:window\.)?PORTFOLIO_DATA\s*=\s*([\s\S]*?);?\s*$/);
+function renderEditor(){
+ const editor=document.getElementById("editor");
+ editor.innerHTML="";
 
-  if(!match){
-    throw new Error("Format tidak dikenali. Gunakan window.PORTFOLIO_DATA = {...};");
-  }
+ function walk(obj,path=[]){
+  if(obj===null||typeof obj!=="object") return;
 
-  let json=match[1].trim();
-  json=json.replace(/;\s*$/,"");
+  Object.entries(obj).forEach(([key,value])=>{
+   const next=[...path,key];
 
-  JSON.parse(json);
+   if(value===null||typeof value!=="object"){
+    const wrap=document.createElement("div");
+    wrap.className="field";
+
+    const label=document.createElement("label");
+    label.textContent=key.replace(/[_-]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+
+    const input=document.createElement("input");
+    input.value=value??"";
+    input.type=typeof value==="number"?"number":"text";
+
+    const pathInfo=document.createElement("div");
+    pathInfo.className="path";
+    pathInfo.textContent=next.join(" / ");
+
+    input.addEventListener("input",()=>{
+     const old=getValue(next);
+     let val=input.value;
+     if(typeof old==="number") val=Number(val);
+     if(typeof old==="boolean") val=val==="true";
+     setValue(next,val);
+    });
+
+    wrap.append(label,input,pathInfo);
+    editor.append(wrap);
+   }else{
+    const wrap=document.createElement("div");
+    wrap.className="field";
+    wrap.style.gridColumn="1 / -1";
+
+    const details=document.createElement("details");
+    const summary=document.createElement("summary");
+    summary.textContent=key+" — Edit data lanjutan";
+
+    const area=document.createElement("textarea");
+    area.value=JSON.stringify(value,null,2);
+
+    area.addEventListener("change",()=>{
+     try{
+      setValue(next,JSON.parse(area.value));
+      area.style.borderColor="#69c99a";
+     }catch(e){
+      area.style.borderColor="#e65345";
+      status("Format data pada "+key+" belum valid.","err");
+     }
+    });
+
+    details.append(summary,area);
+    wrap.append(details);
+    editor.append(wrap);
+   }
+  });
+ }
+
+ walk(portfolio);
+}
+
+async function reloadData(){
+ try{
+  status("Memuat ulang...");
+  await loadData();
+  status("Data berhasil dimuat ulang.");
+ }catch(error){
+  status(error.message,"err");
+ }
 }
 
 async function publish(){
-  try{
-    const config=getConfig();
-    const content=$("content").value.trim();
+ try{
+  status("Menyimpan perubahan...");
+  const content="window.PORTFOLIO_DATA = "+JSON.stringify(portfolio,null,2)+";";
 
-    if(!content) throw new Error("Editor masih kosong.");
+  const result=await api(
+   `/repos/${OWNER}/${REPO}/contents/${FILE}`,
+   {
+    method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     message:"Update portfolio from admin studio",
+     content:encodeBase64(content),
+     branch:BRANCH,
+     sha:sha
+    })
+   }
+  );
 
-    validateContent(content);
+  sha=result.content.sha;
+  status("Berhasil! Perubahan sudah tersimpan di GitHub. Netlify akan memperbarui website secara otomatis.");
 
-    if(!currentSha){
-      await loadFile();
-    }
-
-    showMessage("Mengirim perubahan ke GitHub...");
-
-    const payload={
-      message:"Update portfolio content via Luthfi Frames Studio",
-      content:encodeBase64(content),
-      branch:config.branch,
-      sha:currentSha
-    };
-
-    const result=await api(
-      "/repos/"+config.repo+"/contents/"+config.filepath,
-      {
-        method:"PUT",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(payload)
-      }
-    );
-
-    currentSha=result.content.sha;
-
-    showMessage(
-      "Berhasil dipublikasikan ke GitHub!\n\nNetlify akan mulai melakukan deployment otomatis. Tunggu hingga deployment selesai sebelum memeriksa website publik."
-    );
-
-  }catch(error){
-    showMessage(error.message,"error");
-  }
+ }catch(error){
+  status("Gagal menyimpan: "+error.message,"err");
+ }
 }
 </script>
-
 </body>
 </html>
